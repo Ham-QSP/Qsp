@@ -2,7 +2,7 @@
 
 {{#include ../../includes/service-host.md}}
 
-> **Provisional process.** The hosted QSP service is not open to the public yet, and registration is done by hand for now. It is planned to become self-service later, and this page will then change.
+> **Manual process.** Stations and agents are created by hand by the operator for now. A self-service registration is planned, and this page will then change.
 
 Today, the procedure is:
 
