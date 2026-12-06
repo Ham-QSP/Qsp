@@ -1,1 +1,1 @@
-> **Placeholder.** `<service-host>` in this guide stands for the address of the QSP service, which will be published when the service opens. It is not a real address yet.
+> **Service address.** The QSP service is at `qspradio.top`. It is not open to the public yet (see the [status](../introduction.md#status-of-the-hosted-service)).

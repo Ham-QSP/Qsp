@@ -21,12 +21,14 @@ Put the service address, and the agent ID and secret from [Register your station
 
 ```toml
 [signaling_server]
-url = "wss://<service-host>/signaling/server/session"
+url = "wss://qspradio.top/signaling/server/session"
 agentId = "YOUR_AGENT_ID"
 agentSecret = "YOUR_AGENT_SECRET"
 ```
 
-The URL has the form `wss://<service-host>/signaling/server/session`: replace `<service-host>` with the address of the service (see the placeholder note above).
+For another QSP service, such as your own instance, replace `qspradio.top` with its address.
+
+> **TLS.** The agent does not support `wss://` yet, only plain `ws://`. Until it does, an agent can only reach a service over `ws://`, which the TLS-only address above does not offer. This page shows the URL of the hosted service as it will be once the agent supports it.
 
 If the agent loses its connection, it retries by itself with growing delays, so you do not need to restart it.
 
