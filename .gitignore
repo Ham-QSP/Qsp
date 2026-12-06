@@ -11,3 +11,6 @@
 
 # mdbook build output
 /docs/book/
+
+# Superpowers plans and specs (local working notes)
+/docs/superpowers/
