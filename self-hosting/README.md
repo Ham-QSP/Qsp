@@ -44,7 +44,9 @@ The auth server seeds a user `admin` with the default development password
 `g@~hubf~v9mu`. **Change it before exposing the stack to anyone else.** The admin
 API accepts a session login plus a CSRF token (there is no bearer-token access to
 `/auth/users`); `PUT /users/{id}` takes `email`, `enabled` and an optional new
-`password`:
+`password`. The password must have at least 12 characters, with an uppercase letter, a
+lowercase letter, a digit and a special character. A password set this way by an
+administrator is marked as expired: the user is asked to choose a new one at the next sign-in:
 
 ```shell
 BASE=http://localhost:8080
@@ -85,18 +87,22 @@ curlj -o /dev/null "$AUTHZ"                                   # -> redirect to /
 CSRF=$(curlj "$BASE/auth/login" | form_value _csrf)
 curlj -o /dev/null --data-urlencode username=admin --data-urlencode "password=$ADMIN_PASSWORD" \
       --data-urlencode "_csrf=$CSRF" "$BASE/auth/login"
-PAGE=$(curlj -D - "$AUTHZ")
+PAGE=$(curlj -D - -o /dev/null "$AUTHZ")
 if ! grep -qi '^location:.*code=' <<<"$PAGE"; then            # first sign-in only: consent screen
-  PAGE=$(curlj -D - -o /dev/null --data "client_id=portal&state=$(form_value state <<<"$PAGE")&scope=openid&scope=profile" "$BASE/auth/oauth2/authorize")
+  FORM=$(curlj "$(sed -n 's/^[Ll]ocation: *//p' <<<"$PAGE" | tr -d '\r')")
+  PAGE=$(curlj -D - -o /dev/null --data-urlencode "_csrf=$(form_value _csrf <<<"$FORM" | head -1)" \
+         --data-urlencode client_id=portal --data-urlencode "state=$(form_value state <<<"$FORM" | head -1)" \
+         --data-urlencode scope=openid --data-urlencode scope=profile "$BASE/auth/oauth2/authorize")
 fi
 CODE=$(sed -n 's/^[Ll]ocation:.*[?&]code=\([^&[:space:]]*\).*/\1/p' <<<"$PAGE")
 TOKEN=$(curl -s "$BASE/auth/oauth2/token" -d grant_type=authorization_code -d client_id=portal \
         -d "code=$CODE" -d "redirect_uri=$BASE/login-redirect.html" -d "code_verifier=$VERIFIER" \
         | sed -n 's/.*"access_token":"\([^"]*\)".*/\1/p')
 AUTH="Authorization: Bearer $TOKEN"
-# 2. Create a station, register an agent and generate its secret
+# 2. Create a station owned by you, register an agent and generate its secret
+ME=$(curl -s -H "$AUTH" "$BASE/auth/userinfo" | sed -n 's/.*"sub":"\([^"]*\)".*/\1/p')
 STATION=$(curl -s -H "$AUTH" -H 'Content-Type: application/json' \
-  -d '{"mainQRZ":"F4XYZ","description":"My station"}' "$BASE/signaling/station" | sed -n 's/.*"id":"\([^"]*\)".*/\1/p')
+  -d "{\"mainQRZ\":\"F4XYZ\",\"description\":\"My station\",\"grants\":[{\"subject\":\"$ME\",\"role\":\"OWNER\"}]}" "$BASE/signaling/station" | sed -n 's/.*"id":"\([^"]*\)".*/\1/p')
 AGENT=$(curl -s -H "$AUTH" -H 'Content-Type: application/json' \
   -d '{"displayName":"my-agent"}' "$BASE/signaling/station/$STATION/agent" | sed -n 's/.*"id":"\([^"]*\)".*/\1/p')
 SECRET=$(curl -s -H "$AUTH" "$BASE/signaling/station/$STATION/agent/$AGENT/generate-secret" | sed -n 's/.*"secret":"\([^"]*\)".*/\1/p')
@@ -109,5 +115,6 @@ it at `ws://HOST:PORT/signaling/server/session`. It sends `AGENT_HELLO` with tho
 two values after the server's `SERVER_HELLO`, and then shows up in
 `GET /signaling/client/agents`.
 
-Note: the signaling server only checks that the token is valid; it does not check
-roles, so any signed-in user can manage stations.
+A station belongs to the users listed in its `grants`: the creator must be an `OWNER`,
+and only an owner can change the station. The roles of the
+signaling server (`OWNER`, `MEMBER`) are separate from the roles of the auth server.

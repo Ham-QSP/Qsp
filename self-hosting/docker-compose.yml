@@ -16,7 +16,7 @@ services:
       retries: 20
 
   auth:
-    image: f4fez/qsp-authentication-server:${QSP_AUTH_VERSION:-0.1.1}
+    image: f4fez/qsp-authentication-server:${QSP_AUTH_VERSION:-0.3.0}
     depends_on:
       db: { condition: service_healthy }
     environment:
@@ -26,15 +26,19 @@ services:
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
       SPRING_LIQUIBASE_DATABASE_CHANGE_LOG_TABLE: auth_databasechangelog
       SPRING_LIQUIBASE_DATABASE_CHANGE_LOG_LOCK_TABLE: auth_databasechangeloglock
-      # Honor X-Forwarded-* from the proxy so redirects (e.g. to /auth/login) keep the /auth prefix.
+      # Served under /auth: the redirects, the form actions and the CSS links of its pages keep the prefix.
+      # The proxy forwards /auth/... unchanged, so it must not also send X-Forwarded-Prefix for it.
+      SERVER_SERVLET_CONTEXT-PATH: /auth
+      # Honor X-Forwarded-Proto/Host from the proxy (public scheme and host in the redirects).
       SERVER_FORWARD_HEADERS_STRATEGY: framework
       # Public issuer (the proxy strips the /auth prefix before the request reaches the app).
       SPRING_SECURITY_OAUTH2_AUTHORIZATIONSERVER_ISSUER: http://${QSP_HOST}:${QSP_PORT}/auth
       # Must equal the web client's redirect page exactly; also drives CORS allowed origins.
       QSP_AUTHORIZATION_CLIENTS_PORTAL_REDIRECT-URI_0: http://${QSP_HOST}:${QSP_PORT}/login-redirect.html
+      QSP_AUTHORIZATION_CLIENTS_PORTAL_POST-LOGOUT-REDIRECT-URIS_0: http://${QSP_HOST}:${QSP_PORT}
 
   signaling:
-    image: f4fez/qsp-signaling-server:${QSP_SIGNALING_VERSION:-0.1.1}
+    image: f4fez/qsp-signaling-server:${QSP_SIGNALING_VERSION:-0.3.0}
     depends_on:
       db: { condition: service_healthy }
       auth: { condition: service_started }
@@ -53,10 +57,10 @@ services:
       QSP_SERVERDESCRIPTION: ${QSP_SERVER_DESCRIPTION:-Self hosted QSP server}
       # iss claim must be the public URL; keys are fetched over the internal network.
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER-URI: http://${QSP_HOST}:${QSP_PORT}/auth
-      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK-SET-URI: http://auth:9000/oauth2/jwks
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK-SET-URI: http://auth:9000/auth/oauth2/jwks
 
   web:
-    image: f4fez/qsp-web:${QSP_WEB_VERSION:-0.1.1}
+    image: f4fez/qsp-web:${QSP_WEB_VERSION:-0.3.0}
     environment:
       QSP_HOST: ${QSP_HOST}
       QSP_PORT: ${QSP_PORT}

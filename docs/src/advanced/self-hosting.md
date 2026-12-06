@@ -28,7 +28,7 @@ The authentication server seeds an `admin` user with a default development passw
 Until the web client has a screen for it, a station and its agent are created through the signaling server's REST API. In short:
 
 1. Get an access token for `admin`.
-2. Create a station with your callsign.
+2. Create a station with your callsign, owned by your user.
 3. Register an agent on that station.
 4. Generate the agent's secret.
 
@@ -61,5 +61,5 @@ Before anyone outside a trusted network can reach the instance:
 - **Change the admin password.**
 - Use **dedicated database roles** per service instead of the PostgreSQL superuser.
 - Put **TLS** in front of the proxy for browsers (`https://`). Note that the agent does **not support `wss://` yet**: agents must still reach the signaling server over plain `ws://`, so keep a plain-HTTP path or port for `/signaling/server/session` reachable to your agents (for example on a trusted network) until TLS support lands in the agent.
-- Remember that the signaling server only checks that a token is valid, not roles, so any signed-in user can manage stations.
+- Remember that a station is managed by the users in its `grants` (the creator is its `OWNER`), but the signaling server does not look at the roles of the auth server.
 - Without a TURN server, peers behind strict NAT may not be able to connect (see [Troubleshooting](../troubleshooting.md)).
