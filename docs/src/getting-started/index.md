@@ -11,4 +11,4 @@ This section takes you from nothing to operating your radio from a browser. The 
 
 {{#include ../../includes/service-host.md}}
 
-The hosted QSP service is not open to the public yet. These steps describe how it will work. If you run your own instance, see the [self-hosting quick start](../advanced/self-hosting.md) and use your own address as the service address.
+These steps use the QSP service at `qspradio.top`. If you run your own instance, see the [self-hosting quick start](../advanced/self-hosting.md) and use your own address as the service address.

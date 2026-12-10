@@ -1,6 +1,6 @@
 # Install the agent
 
-> **Status.** The hosted QSP service is not open yet. To use the agent you need an account from a service operator (see [Register your station](register-station.md)) or your own [self-hosted instance](../advanced/self-hosting.md).
+> **Account.** To use the agent you need an account from a service operator (see [Register your station](register-station.md)) or your own [self-hosted instance](../advanced/self-hosting.md).
 
 The agent is shipped as a `.deb` package for Debian-based Linux, including Raspberry Pi OS and Ubuntu, for 64-bit ARM (`arm64`) and Intel/AMD (`amd64`). There are three ways to install it. **Use the APT repository** unless you have a reason not to: `apt` then installs the agent's dependencies and brings every new version with `apt upgrade`.
 
