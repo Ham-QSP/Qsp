@@ -1,6 +1,6 @@
 # Introduction
 
-[Back to the QSP homepage](../)
+[Go to the QSP portal](https://qspradio.top/)
 
 QSP lets you operate your own amateur radio transceiver from a web browser: tune, change mode and band, and hear the band live, from wherever you are.
 

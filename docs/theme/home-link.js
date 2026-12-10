@@ -1,13 +1,12 @@
-// Adds a "Home" link to the QSP homepage (the site root, one level above the book).
+// Adds a "Home" link to the QSP portal, the hosted service.
 (function () {
-  var root = (typeof path_to_root === "string") ? path_to_root : "";
   var buttons = document.querySelector(".left-buttons");
   if (!buttons) { return; }
   var a = document.createElement("a");
-  a.href = root + "../";
+  a.href = "https://qspradio.top/";
   a.className = "icon-button";
-  a.title = "QSP homepage";
-  a.setAttribute("aria-label", "QSP homepage");
+  a.title = "QSP portal";
+  a.setAttribute("aria-label", "QSP portal");
   a.textContent = "Home";
   a.style.cssText = "padding:0 8px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center";
   buttons.appendChild(a);

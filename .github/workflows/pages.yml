@@ -37,18 +37,16 @@ jobs:
       - name: Build the book
         run: mdbook build docs
 
-      - name: Assemble the site
+      # The book is the whole site (https://doc.qspradio.top)
+      - name: Check the site
         run: |
-          mkdir -p _site/docs
-          cp -r site/. _site/
-          cp -r docs/book/. _site/docs/
-          test -f _site/index.html
-          test -f _site/docs/index.html
+          test -f docs/book/index.html
+          test -f docs/book/getting-started/install-agent.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: _site
+          path: docs/book
 
   deploy:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'

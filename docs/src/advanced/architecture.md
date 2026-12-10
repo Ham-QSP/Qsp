@@ -12,7 +12,7 @@ The big picture is the one in [How QSP works](../how-qsp-works.md): the browser 
 | **qsp-web** | The web client you operate from in your browser. | [Ham-QSP/qsp-web](https://github.com/Ham-QSP/qsp-web) |
 | **qsp-proto-files** | Shared Protocol Buffers definitions for the messages between components. | [Ham-QSP/qsp-proto-files](https://github.com/Ham-QSP/qsp-proto-files) |
 
-The umbrella repository, [Ham-QSP/Qsp](https://github.com/Ham-QSP/Qsp), holds this documentation, the homepage and the [self-hosting example](self-hosting.md).
+The umbrella repository, [Ham-QSP/Qsp](https://github.com/Ham-QSP/Qsp), holds this documentation (published at <https://doc.qspradio.top>) and the [self-hosting example](self-hosting.md).
 
 ## How a session starts
 
