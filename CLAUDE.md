@@ -6,6 +6,8 @@ This directory is the `github.com/Ham-QSP/Qsp` repository, which only tracks the
 
 ## Repositories
 
+The `Qsp` repository itself also holds the documentation: an mdBook in `docs/` (`mdbook build docs`, output in `docs/book/`), published by `.github/workflows/pages.yml` at the root of https://doc.qspradio.top (GitHub Pages, custom domain). The web portal links to its pages through `docUrl` of `config.json`. The `self-hosting/` folder is a docker compose example.
+
 | Directory | Stack | Build / test |
 |---|---|---|
 | `qsp-agent/` | Rust workspace (tokio, webrtc-rs, Hamlib via bindgen, cpal, Opus) | `cargo build --workspace --locked`, `cargo test --workspace --locked`, `cargo fmt --all --check` |
