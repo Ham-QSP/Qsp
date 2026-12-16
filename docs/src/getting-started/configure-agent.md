@@ -28,7 +28,7 @@ agentSecret = "YOUR_AGENT_SECRET"
 
 For another QSP service, such as your own instance, replace `qspradio.top` with its address.
 
-> **TLS.** The agent does not support `wss://` yet, only plain `ws://`. Until it does, an agent can only reach a service over `ws://`, which the TLS-only address above does not offer. This page shows the URL of the hosted service as it will be once the agent supports it.
+> **TLS.** The hosted service only accepts `wss://` (TLS), which the agent supports since version 0.5.0. The agent checks the server certificate against the system certificates (package `ca-certificates`). Use `ws://` only for a self-hosted instance without TLS, for example on a trusted network.
 
 If the agent loses its connection, it retries by itself with growing delays, so you do not need to restart it.
 

@@ -1,10 +1,12 @@
 # Sub-projects: independent repositories (github.com/Ham-QSP/*)
-/qsp-agent/
-/qsp-authentication/
+/qsp-remote-agent/
+/authentication/
 /qsp-infra/
 /qsp-proto-files/
-/qsp-signaling-server/
+/signaling/
 /qsp-web/
+/poster/
+/f4fez-apt-repo/
 
 # Brainstorming mockups
 /.superpowers/

@@ -16,7 +16,7 @@ The agent listens to the transceiver audio through the computer's **default audi
 
 ## A QSP account and station
 
-You need an agent ID and secret for your station. See [Register your station](register-station.md).
+You need a QSP account and an agent ID and secret for your station. Both are created online, see [Register your station](register-station.md).
 
 ## A modern browser
 

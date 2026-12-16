@@ -13,7 +13,8 @@ journalctl -u qsp-agent.service
 
 ## The agent cannot connect to the service
 
-- Check `url`, `agentId` and `agentSecret` in `[signaling_server]`. For the hosted service the URL has the form `wss://qspradio.top/signaling/server/session`. For a self-hosted instance it is `ws://HOST:PORT/signaling/server/session`: the agent does not support `wss://` today, so the hosted-service form works only once the agent supports TLS.
+- Check `url`, `agentId` and `agentSecret` in `[signaling_server]`. For the hosted service the URL has the form `wss://qspradio.top/signaling/server/session`. For a self-hosted instance it is `ws://HOST:PORT/signaling/server/session`, or `wss://` if the instance is behind TLS. The agent supports `wss://` since version 0.5.0: update an older agent with `sudo apt update && sudo apt upgrade`.
+- With `wss://`, the agent checks the server certificate against the system certificates. If the logs show a certificate error, check that the `ca-certificates` package is installed and that the clock of the computer is right.
 - Check that the computer has internet access and can reach the service.
 - The agent keeps retrying with growing delays, so it will reconnect by itself when the service is back.
 
