@@ -7,7 +7,7 @@ Registration is done online, on the QSP portal at [qspradio.top](https://qspradi
 ## 1. Create your account
 
 1. On [qspradio.top](https://qspradio.top), click **Sign up** in the *Get started* box.
-2. Fill thes fileds like your **callsign**, your **email** and your **password**. Your callsign is your login.
+2. Fill in your **callsign**, your **email** and your **password**. Your callsign is your login.
 3. A 6-digit code is sent to your email address. Enter it on the *Verify your email* page. The code is valid for 15 minutes. If nothing arrives, check your spam folder, then use **Send a new code** (once a minute).
 
 Once the code is accepted, your account is ready and a **station** named after your callsign is created for you.
