@@ -67,6 +67,7 @@ services:
     volumes:
       - ./web/config.json.template:/templates/config.json.template:ro,z
       - ./web/render-config.sh:/docker-entrypoint.d/40-render-config.sh:ro,z
+      - ./web/agent-config:/usr/share/nginx/html/agent-config:ro,z
 
   proxy:
     image: nginx:1.27-alpine
