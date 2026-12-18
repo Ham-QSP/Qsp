@@ -14,6 +14,7 @@ Then open `http://localhost:8080` (or `http://QSP_HOST:QSP_PORT`).
 | Path           | Service                                   |
 |----------------|-------------------------------------------|
 | `/`            | web client                                |
+| `/agent-config`| discovery file read by agents at startup (`web/agent-config`) |
 | `/auth/`       | authentication server (OpenID Connect)    |
 | `/signaling/`  | signaling server (agents connect to `ws://HOST:PORT/signaling/server/session`) |
 
