@@ -13,8 +13,10 @@ journalctl -u qsp-agent.service
 
 ## The agent cannot connect to the service
 
-- Check `url`, `agentId` and `agentSecret` in `[signaling_server]`. For the hosted service the URL has the form `wss://qspradio.top/signaling/server/session`. For a self-hosted instance it is `ws://HOST:PORT/signaling/server/session`, or `wss://` if the instance is behind TLS. The agent supports `wss://` since version 0.5.0: update an older agent with `sudo apt update && sudo apt upgrade`.
-- With `wss://`, the agent checks the server certificate against the system certificates. If the logs show a certificate error, check that the `ca-certificates` package is installed and that the clock of the computer is right.
+- Check `serverUrl`, `agentId` and `agentSecret` in `[signaling_server]`. For the hosted service `serverUrl` is `https://qspradio.top`. For a self-hosted instance it is `http://HOST:PORT`, or `https://HOST` if the instance is behind TLS.
+- After an upgrade to version 0.7.0 or later the agent refuses to start if `[signaling_server]` still has the old `url = "wss://..."` line, with a message saying that `url` is replaced by `serverUrl`. `systemctl status qsp-agent` shows exit status 78. Replace the `url` line by hand with `serverUrl = "https://qspradio.top"` (or the address of your own server) and restart the service.
+- A log line about an invalid `/agent-config` document ("invalid JSON") means the server does not serve `/agent-config`, typically an old or misconfigured portal that answers with the web page. Check with `curl https://<server>/agent-config`: it must return a JSON list of signaling servers.
+- With `https://`, the agent checks the server certificate against the system certificates. If the logs show a certificate error, check that the `ca-certificates` package is installed and that the clock of the computer is right.
 - Check that the computer has internet access and can reach the service.
 - The agent keeps retrying with growing delays, so it will reconnect by itself when the service is back.
 

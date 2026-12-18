@@ -17,18 +17,20 @@ description = "Remote HF station"
 
 ## Connection to the QSP service
 
-Put the service address, and the agent ID and secret from [Register your station](register-station.md), in the `[signaling_server]` section:
+Put the address of the QSP server, and the agent ID and secret from [Register your station](register-station.md), in the `[signaling_server]` section:
 
 ```toml
 [signaling_server]
-url = "wss://qspradio.top/signaling/server/session"
+serverUrl = "https://qspradio.top"
 agentId = "YOUR_AGENT_ID"
 agentSecret = "YOUR_AGENT_SECRET"
 ```
 
-For another QSP service, such as your own instance, replace `qspradio.top` with its address.
+At startup the agent downloads `<serverUrl>/agent-config`, which lists the signaling servers of the service, and connects to all of them with the same agent ID and secret. For another QSP service, such as your own instance, put its address in `serverUrl`: `http://HOST:PORT`, or `https://HOST` if it is behind TLS.
 
-> **TLS.** The hosted service only accepts `wss://` (TLS), which the agent supports since version 0.5.0. The agent checks the server certificate against the system certificates (package `ca-certificates`). Use `ws://` only for a self-hosted instance without TLS, for example on a trusted network.
+> **TLS.** With an `https://` address, the agent checks the server certificate against the system certificates (package `ca-certificates`), including for the `/agent-config` download. The hosted service uses `https://`.
+
+> **Upgrading from an older agent.** `serverUrl` is required since version 0.7.0 and replaces the former `url = "wss://..."` line, which is no longer accepted. There is no automatic migration: after `sudo apt update && sudo apt upgrade` the agent does not start until you edit `/etc/qsp-agent/config.toml` and replace the `url` line with `serverUrl = "https://qspradio.top"`. `systemctl status qsp-agent` shows the failure (exit status 78).
 
 If the agent loses its connection, it retries by itself with growing delays, so you do not need to restart it.
 
