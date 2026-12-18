@@ -15,7 +15,9 @@ journalctl -u qsp-agent.service
 
 - Check `serverUrl`, `agentId` and `agentSecret` in `[signaling_server]`. For the hosted service `serverUrl` is `https://qspradio.top`. For a self-hosted instance it is `http://HOST:PORT`, or `https://HOST` if the instance is behind TLS.
 - After an upgrade to version 0.7.0 or later the agent refuses to start if `[signaling_server]` still has the old `url = "wss://..."` line, with a message saying that `url` is replaced by `serverUrl`. `systemctl status qsp-agent` shows exit status 78. Replace the `url` line by hand with `serverUrl = "https://qspradio.top"` (or the address of your own server) and restart the service.
-- A log line about an invalid `/agent-config` document ("invalid JSON") means the server does not serve `/agent-config`, typically an old or misconfigured portal that answers with the web page. Check with `curl https://<server>/agent-config`: it must return a JSON list of signaling servers.
+- A log line `invalid /agent-config document: ...` means the server does not serve `/agent-config`, typically an old or misconfigured portal that answers with the web page. Check with `curl https://<server>/agent-config`: it must return a JSON list of signaling servers.
+- `the /agent-config document is larger than 64 KiB` means the server answers with something that is not a configuration document: check the `serverUrl`.
+- `the /agent-config request was redirected from https to ...` means the server redirects the agent to a clear-text `http://` address, which the agent refuses. Fix the redirect on the server side, or the `serverUrl`.
 - With `https://`, the agent checks the server certificate against the system certificates. If the logs show a certificate error, check that the `ca-certificates` package is installed and that the clock of the computer is right.
 - Check that the computer has internet access and can reach the service.
 - The agent keeps retrying with growing delays, so it will reconnect by itself when the service is back.
