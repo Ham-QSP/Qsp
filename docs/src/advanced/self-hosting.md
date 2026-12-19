@@ -36,16 +36,16 @@ The README has a complete copy-and-paste walkthrough with `curl`: [Create a stat
 
 ## 4. Point an agent at your instance
 
-[Install the agent](../getting-started/install-agent.md) as for the hosted service, then in `/etc/qsp-agent/config.toml` use your instance's address. The self-hosted example is plain HTTP, so the agent URL uses `ws://`:
+[Install the agent](../getting-started/install-agent.md) as for the hosted service, then in `/etc/qsp-agent/config.toml` use your instance's address. The self-hosted example is plain HTTP, so `serverUrl` uses `http://`:
 
 ```toml
 [signaling_server]
-url = "ws://HOST:PORT/signaling/server/session"
+serverUrl = "http://HOST:PORT"
 agentId = "THE_AGENT_ID"
 agentSecret = "THE_AGENT_SECRET"
 ```
 
-`HOST:PORT` is the `QSP_HOST:QSP_PORT` from your `.env`. Then [run the agent as a service](../getting-started/run-as-service.md).
+`HOST:PORT` is the `QSP_HOST:QSP_PORT` from your `.env`. The agent downloads `http://HOST:PORT/agent-config` to find the signaling server; the file `web/agent-config` is already mounted in the web container, so there is nothing to set up. You can check it with `curl http://HOST:PORT/agent-config`. Then [run the agent as a service](../getting-started/run-as-service.md).
 
 ## 5. Operate
 
@@ -60,6 +60,6 @@ Before anyone outside a trusted network can reach the instance:
 - Set **strong passwords** in `.env` instead of the defaults.
 - **Change the admin password.**
 - Use **dedicated database roles** per service instead of the PostgreSQL superuser.
-- Put **TLS** in front of the proxy (`https://` for browsers). Agents from version 0.5.0 then connect with `wss://HOST/signaling/server/session`; they check the certificate against the system certificates, so use a certificate from a public authority (Let's Encrypt, for example). Plain `ws://` still works, for example on a trusted network.
+- Put **TLS** in front of the proxy (`https://` for browsers). Agents then use `serverUrl = "https://HOST"`; they check the certificate against the system certificates, so use a certificate from a public authority (Let's Encrypt, for example). This applies to the `/agent-config` download too. Plain `http://` still works, for example on a trusted network.
 - Remember that a station is managed by the users in its `grants` (the creator is its `OWNER`), but the signaling server does not look at the roles of the auth server.
 - Without a TURN server, peers behind strict NAT may not be able to connect (see [Troubleshooting](../troubleshooting.md)).

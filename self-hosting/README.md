@@ -16,7 +16,7 @@ Then open `http://localhost:8080` (or `http://QSP_HOST:QSP_PORT`).
 | `/`            | web client                                |
 | `/agent-config`| discovery file read by agents at startup (`web/agent-config`) |
 | `/auth/`       | authentication server (OpenID Connect)    |
-| `/signaling/`  | signaling server (agents connect to `ws://HOST:PORT/signaling/server/session`) |
+| `/signaling/`  | signaling server (the agents' WebSocket endpoint is `/signaling/server/session`) |
 
 Only `.env` needs editing. `QSP_HOST` / `QSP_PORT` are the public address used by
 browsers and agents (the web client's `config.json`, the token issuer and the OAuth
@@ -111,8 +111,9 @@ echo "agentId=$AGENT"; echo "agentSecret=<${#SECRET} chars>"
 curl -s -H "$AUTH" "$BASE/signaling/client/agents"; echo   # [] until the agent connects
 ```
 
-Give the agent its `agentId` and `agentSecret` (print `$SECRET` to copy it) and point
-it at `ws://HOST:PORT/signaling/server/session`. It sends `AGENT_HELLO` with those
+Give the agent its `agentId` and `agentSecret` (print `$SECRET` to copy it) and set
+`serverUrl = "http://HOST:PORT"` in its `[signaling_server]` section (agent 0.7.0 and later: it finds
+the signaling server through `/agent-config`). It sends `AGENT_HELLO` with those
 two values after the server's `SERVER_HELLO`, and then shows up in
 `GET /signaling/client/agents`.
 
