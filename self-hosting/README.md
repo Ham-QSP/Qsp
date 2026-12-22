@@ -124,6 +124,8 @@ signaling server (`OWNER`, `MEMBER`) are separate from the roles of the auth ser
 ## Invitations
 
 An owner can invite people to a station from the web client (the station's *Access control* page).
+`QSP_SIGNALING_BASE-URL` and `QSP_SIGNALING_ISSUER` of the `auth` service connect the auth server to the signaling server
+(needed for the station created at signup and for sign-up by invitation).
 The signaling server builds the invitation links from `QSP_PORTALURL`, already set in the compose
 file to the public address of the instance. Invitations by link need nothing else. Invitations by
 e-mail need an SMTP server: uncomment and fill `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`,

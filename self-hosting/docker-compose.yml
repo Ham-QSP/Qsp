@@ -36,6 +36,10 @@ services:
       # Must equal the web client's redirect page exactly; also drives CORS allowed origins.
       QSP_AUTHORIZATION_CLIENTS_PORTAL_REDIRECT-URI_0: http://${QSP_HOST}:${QSP_PORT}/login-redirect.html
       QSP_AUTHORIZATION_CLIENTS_PORTAL_POST-LOGOUT-REDIRECT-URIS_0: http://${QSP_HOST}:${QSP_PORT}
+      # Signaling server called at signup (station provisioning, invitations). No path prefix: the proxy
+      # strips /signaling and the app has no base path here. The issuer must equal signaling's issuer-uri.
+      QSP_SIGNALING_BASE-URL: http://signaling:7080
+      QSP_SIGNALING_ISSUER: http://${QSP_HOST}:${QSP_PORT}/auth
 
   signaling:
     image: f4fez/qsp-signaling-server:${QSP_SIGNALING_VERSION:-0.3.0}
