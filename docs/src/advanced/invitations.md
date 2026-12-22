@@ -31,7 +31,7 @@ These are properties of the signaling server (as environment variables, with the
 |---|---|---|
 | `qsp.portal-url` | `http://localhost:3000` | Public address of the web portal. The invitation links are `<portal-url>/invit?code=...`. Set it to the address users browse to. |
 | `qsp.invitation.max-validity` | `30d` | Longest validity an owner can give to a link. |
-| `qsp.invitation.email-validity` | `7d` | Validity of an invitation by email (not more than `max-validity`). |
+| `qsp.invitation.email-validity` | `7d` | Fixed lifetime of an invitation by email. `max-validity` caps link invitations only. |
 | `qsp.invitation.max-uses` | `50` | Largest number of people an owner can allow on a link. |
 | `qsp.mail.from` | `noreply@localhost` | Sender address of the invitation emails. |
 | `spring.mail.*` | none | SMTP server (`host`, `port`, `username`, `password`, `properties.mail.smtp.*`). |
