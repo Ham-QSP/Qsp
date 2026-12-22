@@ -120,3 +120,14 @@ two values after the server's `SERVER_HELLO`, and then shows up in
 A station belongs to the users listed in its `grants`: the creator must be an `OWNER`,
 and only an owner can change the station. The roles of the
 signaling server (`OWNER`, `MEMBER`) are separate from the roles of the auth server.
+
+## Invitations
+
+An owner can invite people to a station from the web client (the station's *Access control* page).
+The signaling server builds the invitation links from `QSP_PORTALURL`, already set in the compose
+file to the public address of the instance. Invitations by link need nothing else. Invitations by
+e-mail need an SMTP server: uncomment and fill `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`,
+`SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` and `QSP_MAIL_FROM` in the `signaling` service. Without
+them only link invitations work and creating an e-mail invitation fails (HTTP 502). The limits
+(`QSP_INVITATION_MAXVALIDITY`, `QSP_INVITATION_EMAILVALIDITY`, `QSP_INVITATION_MAXUSES`) are optional.
+See the [documentation](https://doc.qspradio.top/advanced/invitations.html).

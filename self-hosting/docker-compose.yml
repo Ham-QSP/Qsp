@@ -58,6 +58,14 @@ services:
       # iss claim must be the public URL; keys are fetched over the internal network.
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_ISSUER-URI: http://${QSP_HOST}:${QSP_PORT}/auth
       SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK-SET-URI: http://auth:9000/auth/oauth2/jwks
+      # Public address of the portal: the invitation links point to it (/invit?code=...).
+      QSP_PORTALURL: http://${QSP_HOST}:${QSP_PORT}
+      # E-mail invitations need an SMTP server (without one, only link invitations work).
+      # SPRING_MAIL_HOST: smtp.example.org
+      # SPRING_MAIL_PORT: 587
+      # SPRING_MAIL_USERNAME: qsp
+      # SPRING_MAIL_PASSWORD: change-me
+      # QSP_MAIL_FROM: noreply@example.org
 
   web:
     image: f4fez/qsp-web:${QSP_WEB_VERSION:-0.3.0}

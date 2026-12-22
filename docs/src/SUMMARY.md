@@ -18,4 +18,5 @@
 
 - [Architecture](advanced/architecture.md)
 - [Self-hosting quick start](advanced/self-hosting.md)
+- [Invitations](advanced/invitations.md)
 - [Developer guide](advanced/developer-guide.md)
