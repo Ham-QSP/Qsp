@@ -132,4 +132,4 @@ e-mail need an SMTP server: uncomment and fill `SPRING_MAIL_HOST`, `SPRING_MAIL_
 `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` and `QSP_MAIL_FROM` in the `signaling` service. Without
 them only link invitations work and creating an e-mail invitation fails (HTTP 502). The limits
 (`QSP_INVITATION_MAXVALIDITY`, `QSP_INVITATION_EMAILVALIDITY`, `QSP_INVITATION_MAXUSES`) are optional.
-See the [documentation](https://doc.qspradio.top/advanced/invitations.html).
+See the [documentation](https://doc.qspradio.top/advanced/self-hosting.html#invitations).

@@ -53,6 +53,25 @@ Open `http://HOST:PORT` in your browser and sign in. Your station appears once i
 
 Stop the stack with `docker compose down` (add `-v` to also delete the database).
 
+## Invitations
+
+Station owners can [invite people](../stations/invitations.md) to their station. These are the properties of the signaling server for it (as environment variables, with the usual Spring names, for example `QSP_PORTALURL`):
+
+| Property | Default | Meaning |
+|---|---|---|
+| `qsp.portal-url` | `http://localhost:3000` | Public address of the web portal. The invitation links are `<portal-url>/invit?code=...`. Set it to the address users browse to. |
+| `qsp.invitation.max-validity` | `30d` | Longest validity an owner can give to a link. |
+| `qsp.invitation.email-validity` | `7d` | Fixed lifetime of an invitation by email. `max-validity` caps link invitations only. |
+| `qsp.invitation.max-uses` | `50` | Largest number of people an owner can allow on a link. |
+| `qsp.mail.from` | `noreply@localhost` | Sender address of the invitation emails. |
+| `spring.mail.*` | none | SMTP server (`host`, `port`, `username`, `password`, `properties.mail.smtp.*`). |
+
+The signaling server sends the emails itself, with its own SMTP settings: they are not shared with the authentication server. They can point to the same SMTP server, with the same or other credentials. Without `spring.mail.host` the server starts normally and invitations by link work, but creating an invitation by email fails with an error (HTTP 502). Nothing is sent and the invitation is not kept.
+
+In the self-hosting example the SMTP lines of the `signaling` service are commented out in `docker-compose.yml`, and `QSP_PORTALURL` is set to the public address of the instance.
+
+When self-registration is closed (`qsp.registration.enabled: false` on the authentication server), people can still sign up with an invitation. The authentication server asks the signaling server whether the code is valid: if the signaling server cannot be reached, those sign-ups are refused. When registration is open, the code is ignored.
+
 ## Before you expose it
 
 Before anyone outside a trusted network can reach the instance:
