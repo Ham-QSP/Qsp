@@ -25,14 +25,11 @@ The authentication server seeds an `admin` user with a default development passw
 
 ## 3. Create a station and an agent
 
-Until the web client has a screen for it, a station and its agent are created through the signaling server's REST API. In short:
+**The station.** Someone who [signs up](../getting-started/register-station.md) on your instance gets a [station](../stations/index.md) named after their callsign. Signing up sends a code by email, so it needs an SMTP server: set `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` and `QSP_MAIL_FROM` on the `auth` service in `docker-compose.yml`. The seeded `admin` account has no station: create one through the signaling server's REST API, with the copy-and-paste walkthrough of the README, [Create a station and an agent](https://github.com/Ham-QSP/Qsp/tree/main/self-hosting#create-a-station-and-an-agent), which also creates a first agent.
 
-1. Get an access token for `admin`.
-2. Create a station with your callsign, owned by your user.
-3. Register an agent on that station.
-4. Generate the agent's secret.
+**The agent.** In the web client, open your station in the settings, then its **Agents** tab, and click **New agent**. Copy the **Id** and the **Secret** shown: the secret is only shown at creation.
 
-The README has a complete copy-and-paste walkthrough with `curl`: [Create a station and an agent](https://github.com/Ham-QSP/Qsp/tree/main/self-hosting#create-a-station-and-an-agent). At the end you have an **agent ID** and an **agent secret**.
+Either way you end up with an **agent ID** and an **agent secret**.
 
 ## 4. Point an agent at your instance
 
