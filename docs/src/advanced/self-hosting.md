@@ -25,14 +25,11 @@ The authentication server seeds an `admin` user with a default development passw
 
 ## 3. Create a station and an agent
 
-Until the web client has a screen for it, a station and its agent are created through the signaling server's REST API. In short:
+**The station.** Someone who [signs up](../getting-started/register-station.md) on your instance gets a [station](../stations/index.md) named after their callsign. Signing up sends a code by email, so it needs an SMTP server: set `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME`, `SPRING_MAIL_PASSWORD` and `QSP_MAIL_FROM` on the `auth` service in `docker-compose.yml`. The seeded `admin` account has no station: create one through the signaling server's REST API, with the copy-and-paste walkthrough of the README, [Create a station and an agent](https://github.com/Ham-QSP/Qsp/tree/main/self-hosting#create-a-station-and-an-agent), which also creates a first agent.
 
-1. Get an access token for `admin`.
-2. Create a station with your callsign, owned by your user.
-3. Register an agent on that station.
-4. Generate the agent's secret.
+**The agent.** In the web client, open your station in the settings, then its **Agents** tab, and click **New agent**. Copy the **Id** and the **Secret** shown: the secret is only shown at creation.
 
-The README has a complete copy-and-paste walkthrough with `curl`: [Create a station and an agent](https://github.com/Ham-QSP/Qsp/tree/main/self-hosting#create-a-station-and-an-agent). At the end you have an **agent ID** and an **agent secret**.
+Either way you end up with an **agent ID** and an **agent secret**.
 
 ## 4. Point an agent at your instance
 
@@ -52,6 +49,25 @@ agentSecret = "THE_AGENT_SECRET"
 Open `http://HOST:PORT` in your browser and sign in. Your station appears once its agent is connected. As always, the audio goes directly between your browser and the agent (see [How QSP works](../how-qsp-works.md)): the proxy only carries sign-in and signaling traffic.
 
 Stop the stack with `docker compose down` (add `-v` to also delete the database).
+
+## Invitations
+
+Station owners can [invite people](../stations/invitations.md) to their station. These are the properties of the signaling server for it (as environment variables, with the usual Spring names, for example `QSP_PORTALURL`):
+
+| Property | Default | Meaning |
+|---|---|---|
+| `qsp.portal-url` | `http://localhost:3000` | Public address of the web portal. The invitation links are `<portal-url>/invit?code=...`. Set it to the address users browse to. |
+| `qsp.invitation.max-validity` | `30d` | Longest validity an owner can give to a link. |
+| `qsp.invitation.email-validity` | `7d` | Fixed lifetime of an invitation by email. `max-validity` caps link invitations only. |
+| `qsp.invitation.max-uses` | `50` | Largest number of people an owner can allow on a link. |
+| `qsp.mail.from` | `noreply@localhost` | Sender address of the invitation emails. |
+| `spring.mail.*` | none | SMTP server (`host`, `port`, `username`, `password`, `properties.mail.smtp.*`). |
+
+The signaling server sends the emails itself, with its own SMTP settings: they are not shared with the authentication server. They can point to the same SMTP server, with the same or other credentials. Without `spring.mail.host` the server starts normally and invitations by link work, but creating an invitation by email fails with an error (HTTP 502). Nothing is sent and the invitation is not kept.
+
+In the self-hosting example the SMTP lines of the `signaling` service are commented out in `docker-compose.yml`, and `QSP_PORTALURL` is set to the public address of the instance.
+
+When self-registration is closed (`qsp.registration.enabled: false` on the authentication server), people can still sign up with an invitation. The authentication server asks the signaling server whether the code is valid: if the signaling server cannot be reached, those sign-ups are refused. When registration is open, the code is ignored.
 
 ## Before you expose it
 
