@@ -29,7 +29,7 @@ The badge shows what the radio does, not what you asked: outlined red, ready; so
 
 The stop goes out a fraction of a second after you release, so that the end of your last word is not cut. If you leave the page, disconnect, or the window loses focus during a long press, the transmission stops.
 
-While the radio is on the air, frequency, mode, filter, band and VFO cannot be changed, by anyone.
+While the radio is on the air, frequency, mode, filter, band and VFO cannot be changed from QSP, by anyone.
 
 ### Transmit settings
 
@@ -41,6 +41,8 @@ The amber badges next to TX are shown only to people who may transmit. Short pre
 | **MIC** | Gain of your microphone, from −20 to +20 dB. It is applied by QSP in your browser and kept there: each operator has their own. |
 | **CMP** | Speech compressor of the radio. |
 | **TUN** | Automatic antenna tuner of the radio: switch it on or off, and **Tune now** starts a tuning. |
+
+Some radios, Kenwood ones for instance, do not tell when their tuner has finished. The tuning then lasts until you stop it, or 20 seconds at most, and the tuner is switched off at the end: on these radios, prefer the tuner button of the radio itself.
 
 PWR, CMP and TUN act on the radio itself, so everybody sees the change. A badge is shown only if the radio offers the function.
 

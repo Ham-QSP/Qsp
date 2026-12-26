@@ -29,7 +29,7 @@ journalctl -u qsp-agent.service
 
 ## No audio
 
-- The agent uses the system's default audio input device. Check that this is the one your radio is connected to, and that the `qsp-agent` user is in the `audio` group.
+- The agent uses `inputDevice`, or the system's default audio input without it. Check that this is the one your radio is connected to, and that the `qsp-agent` user is in the `audio` group.
 
 ## Transmitting
 
@@ -45,10 +45,10 @@ The browser shows a message when a transmission is refused or stops. Here is wha
 |---|---|---|
 | You are not allowed to transmit on this station | Your role is Member. | Ask an owner for the Transmitter role, then reconnect. |
 | The radio is busy | Somebody else is on the air, or the agent is still ending a previous transmission. | Wait for the badge to go back to ready and press again. |
-| The radio cannot transmit on this frequency or in this mode | The radio refuses this frequency or mode for transmitting. | Change frequency or mode before transmitting. |
-| The station has no audio output to the radio | The agent cannot open its audio output. | On the station, check `outputDevice` in [Configure the agent](getting-started/configure-agent.md#audio), the `audio` group, and the agent logs. |
+| The radio cannot transmit on this frequency or in this mode | The radio refuses this frequency or mode for transmitting, or the agent cannot read them. | Change frequency or mode before transmitting. |
+| The station has no audio output to the radio | The agent cannot open its audio output. | Just after you connect, or after a sound interruption on the station, wait a few seconds and press again. Otherwise, on the station, check `outputDevice` in [Configure the agent](getting-started/configure-agent.md#audio), the `audio` group, and the agent logs. |
 | The radio is off | The radio is powered off. | Switch it on from QSP, then try again. |
-| The radio failed to transmit | The radio did not accept the order to go on the air. | Check the CAT link and the agent logs. |
+| The radio failed to transmit | The radio did not accept the order, or the station's audio output was lost while on the air. | Check the CAT link, the sound card and the agent logs. |
 | Transmission stopped: time limit reached | You reached `transmitTimeLimitSeconds`. | Unkey, then start again. The owner of the station can change the limit. |
 | Transmission stopped: connection to the station lost | Nothing reached the station for 1 second. | Check your network, then reconnect. |
 | Transmission stopped: you were disconnected | Your session with the station ended. | Connect again. |
@@ -73,6 +73,7 @@ Other cases:
 - **The voice is weak or distorted**: check **USB MOD Level** and, for an IC-7300, **DATA OFF MOD** (see [Configure the agent](getting-started/configure-agent.md#icom-ic-7300)), then the **MIC** gain in the browser, then try on a dummy load.
 - **The agent does not start after an upgrade**: a `transmitTimeLimitSeconds` outside 10 to 900 is refused. The logs name the value.
 - **After an agent crash** the radio is released when the agent starts again. If it was on the air, check the radio.
+- **The logs say "The rig may still be on the air"**: the radio did not confirm the release. Check the radio at once and switch it off if needed; the agent keeps trying.
 
 ## The station is connected but there is no audio or control in the browser
 

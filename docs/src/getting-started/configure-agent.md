@@ -59,7 +59,11 @@ outputDevice = "plughw:CARD=CODEC,DEV=0"
 - `inputDevice` is the sound card that carries the **received** sound (ALSA name; `arecord -L` lists them). Without it, the agent uses the system's default audio input.
 - `outputDevice` is the sound card that carries the **voice to transmit** to the radio (`aplay -L` lists them). It is only needed to transmit. Without it, the agent uses the system's default audio output. For a radio with a built-in USB sound card, such as the IC-7300, it is usually the same card as the input.
 
-If the radio cannot get the voice, QSP refuses to transmit and tells the operator that the station has no audio output (see [Troubleshooting](../troubleshooting.md#transmitting)).
+If no audio output opens, QSP refuses to transmit and tells the operator that the station has no audio output (see [Troubleshooting](../troubleshooting.md#transmitting)).
+
+The agent cannot tell whether the output really goes to the radio. With the wrong device, the radio transmits without your voice, which comes out of the computer's loudspeaker instead. Set `outputDevice` explicitly on a station that transmits.
+
+The agent opens the output while a person allowed to transmit is connected, and only for a radio that can transmit. If it fails, the agent tries again by itself, less and less often. After plugging a sound card back in, press TX: the first press may be refused, but it makes the agent try at once.
 
 ## Transmitting
 
@@ -74,15 +78,19 @@ The agent also cuts the transmission by itself when:
 
 - the operator's browser is gone or disconnected;
 - nothing has been heard from the browser for 1 second;
-- the antenna tuner has been tuning for more than 20 seconds;
+- the antenna tuner has been tuning for more than 20 seconds, or for the time limit if it is shorter;
 - the radio is being switched off or its connection closed;
 - the agent is stopping.
 
-After a crash, the agent releases the radio when it starts again (the packaged service restarts it after 5 seconds).
+After a crash, the agent releases the radio when it starts again, and tries every 5 seconds until the radio confirms. The packaged service restarts it after 5 seconds. If a command to the radio never returns while the transmission must be cut, the agent ends itself after 15 seconds, so that the service restarts it.
 
 > **Safety: switch on the radio's own transmit timer.** The agent cannot cut the transmission if the computer it runs on loses its power, or if the USB or serial cable is pulled out. The radio's **time-out timer** (a limit on one transmission, in its menus) is then the only protection: enable it, with a value you accept. Before the first real transmission, test at low power on a dummy load. The licence holder of the station remains responsible for what is transmitted.
 
 QSP only shows the transmit controls for a radio whose PTT Hamlib switches by a **CAT command**. A radio keyed through DTR, RTS or a GPIO pin shows no TX badge.
+
+If Hamlib does not use CAT by default for your radio, set `ptt_type = "RIG"` in `[transceiver.port]`, provided the radio has a CAT command for it. The dummy radio (model `1`) needs it to transmit.
+
+With `rigctld` (model `2`), the TX badge may show even if the remote radio has no PTT: check it on a dummy load.
 
 ### Icom IC-7300
 
