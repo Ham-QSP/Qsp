@@ -14,6 +14,12 @@ The big picture is the one in [How QSP works](../how-qsp-works.md): the browser 
 
 The umbrella repository, [Ham-QSP/Qsp](https://github.com/Ham-QSP/Qsp), holds this documentation (published at <https://doc.qspradio.top>) and the [self-hosting example](self-hosting.md).
 
+## Transmitting
+
+The voice travels the other way on the audio track already used for reception (Opus, no renegotiation). The commands (go on the air, keep-alive every 250 ms, stop, tune) and the state of the radio travel on the `qsp-control` data channel.
+
+The **agent decides**, not the browser or the services. It allows one transmission at a time and cuts it itself: client gone, no keep-alive for 1 s, time limit, tuning too long, radio closing, agent stopping. The signaling server only tells the agent whether the user may transmit (`canTransmit`, from the station roles `MEMBER` < `TRANSMITTER` < `OWNER`), when the user connects. Nothing can cut if the host of the agent loses power: see the safety note in [Configure the agent](../getting-started/configure-agent.md#transmitting).
+
 ## How a session starts
 
 1. The agent connects to the signaling server (outgoing connection) and identifies itself with its agent ID and secret.
