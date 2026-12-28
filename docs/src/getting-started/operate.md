@@ -33,14 +33,14 @@ While the radio is on the air, frequency, mode, filter, band and VFO cannot be c
 
 ### Transmit settings
 
-The amber badges next to TX are shown only to people who may transmit. Short press: switch on or off, or open the menu. Long press: open the setting with its slider.
+The amber badges next to TX are shown only to people who may transmit. Short press: switch on or off, or open the menu. Long press: open the setting with its slider, except on TUN, where it starts a tuning. A right click opens the menu of any of them.
 
 | Badge | What it does |
 |---|---|
 | **PWR** | Transmit power of the radio. |
 | **MIC** | Gain of your microphone, from −20 to +20 dB. It is applied by QSP in your browser and kept there: each operator has their own. |
 | **CMP** | Speech compressor of the radio. |
-| **TUN** | Automatic antenna tuner of the radio: switch it on or off, and **Tune now** starts a tuning. |
+| **TUN** | Automatic antenna tuner of the radio: a short press switches it on or off, a **long press starts a tuning**: the radio transmits, and the badge is red until the tuning ends. Press TX to stop it. |
 
 Some radios, Kenwood ones for instance, do not tell when their tuner has finished. The tuning then lasts until you stop it, or 20 seconds at most, and the tuner is switched off at the end: on these radios, prefer the tuner button of the radio itself.
 
