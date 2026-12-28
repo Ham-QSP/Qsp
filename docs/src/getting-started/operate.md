@@ -25,6 +25,8 @@ The first press on **TX** asks your browser for the microphone and **does not tr
 - **Short press** (less than a third of a second): the radio goes on the air and **stays** on the air. Press again to stop.
 - **Long press**: the radio is on the air as long as you hold the badge. Release to stop.
 
+The **space bar** does the same as the badge, short and long press alike, wherever the focus is on the radio page, except in a text field. To press a focused button from the keyboard on this page, use Enter.
+
 The badge shows what the radio does, not what you asked: outlined red, ready; solid red, you are on the air; dimmed red, somebody else is on the air. During the last 30 seconds before the time limit, the remaining time shows in the badge of the person who transmits.
 
 The stop goes out a fraction of a second after you release, so that the end of your last word is not cut. If you leave the page, disconnect, or the window loses focus during a long press, the transmission stops.
