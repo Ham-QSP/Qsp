@@ -40,7 +40,7 @@ The amber badges next to TX are shown only to people who may transmit. Short pre
 | Badge | What it does |
 |---|---|
 | **PWR** | Transmit power of the radio. The segments show the power set, not the power measured; the last ones turn red. |
-| **MIC** | Gain of your microphone, from −20 to +20 dB. It is applied by QSP in your browser and kept there: each operator has their own. |
+| **MIC** | Gain of your microphone, from −20 to +20 dB. The segments show it: half of them are lit at 0 dB. It is applied by QSP in your browser and kept there: each operator has their own. |
 | **CMP** | Speech compressor of the radio. |
 | **TUN** | Automatic antenna tuner of the radio: a short press switches it on or off, a **long press starts a tuning**: the radio transmits, and the badge is red until the tuning ends. Press TX to stop it. |
 
