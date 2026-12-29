@@ -12,7 +12,7 @@ The agent controls your transceiver through [Hamlib](https://hamlib.github.io/).
 
 ## Audio
 
-The agent listens to the transceiver audio through the computer's **default audio input device**. Connect your radio's audio output to a sound card input (a USB audio interface, or the radio's own USB audio) and make sure that is the default input.
+The agent listens to the transceiver audio through the computer's **default audio input device**, or the one set as `inputDevice` in its configuration. Connect your radio's audio output to a sound card input (a USB audio interface, or the radio's own USB audio) and make sure that is the input the agent uses.
 
 ## A QSP account and station
 

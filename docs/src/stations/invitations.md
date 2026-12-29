@@ -9,7 +9,7 @@ Owners see an **Invite** button on the station's **Access control** page. A shor
 - **By email**: for a given callsign. Enter the callsign, the email address and the role. The invitation is valid for a fixed time (7 days by default) and an email with a link is sent to that address.
 - **By link**: a link you share yourself. Choose how long it stays valid, how many people can use it, and the role. The wizard shows the link at the end, with a **Copy** button. You can find the link again later in the list of invitations.
 
-The role is `OWNER` or `MEMBER`: it is the role the guest gets on the station. Accepting an invitation never lowers the role of someone who already has a higher one.
+The role is `OWNER`, `TRANSMITTER` or `MEMBER`: it is the role the guest gets on the station (see [Roles](index.md#roles)). Accepting an invitation never lowers the role of someone who already has a higher one: a `TRANSMITTER` invitation accepted by an owner leaves them owner.
 
 The **Access control** page lists the active invitations (type, guest or places taken, role, expiry). **Revoke** an invitation to make it unusable at once.
 
@@ -27,4 +27,5 @@ An invitation also works when the instance does not allow anyone to create an ac
 
 - An invitation by email is tied to the **callsign** only. Whoever gets the link can sign up under that callsign, with any email address. QSP does not check that someone owns a callsign, for self-registration either.
 - The uses of a link are counted when the invitation is **accepted**, not at sign-up. A link for 5 people can therefore lead to more than 5 accounts as long as it is valid and not full. Revoke it if needed.
+- An invitation keeps the role it was created with, even if the person who made it is no longer an owner. It stays valid until it is revoked or expires: if an owner leaves, check the list of invitations and revoke the ones you do not want.
 - The code is long and random. For an invitation by link it is stored so that owners can copy the link again. For an invitation by email it exists only in the email.
