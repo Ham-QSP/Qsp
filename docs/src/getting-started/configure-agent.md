@@ -94,10 +94,25 @@ With `rigctld` (model `2`), the TX badge may show even if the remote radio has n
 
 ### Icom IC-7300
 
-The sound reaches the radio through its USB sound card. QSP does not change the radio's settings, so set them in its menu:
+The sound reaches the radio through its USB sound card. QSP does not change the radio's menu settings, so set them yourself. There are two ways:
 
-- set **DATA OFF MOD** to **USB**, so that the radio takes the voice from the USB port;
-- adjust **USB MOD Level** so the voice is neither weak nor distorted. Start low, and check on a dummy load.
+| | Radio used mostly with QSP | Radio also used with its own microphone |
+|---|---|---|
+| In the radio's menu | **DATA OFF MOD** on **USB** | **DATA MOD** on **USB**, **DATA OFF MOD** left on the microphone |
+| In the agent's settings | nothing | `overrideWithDataMode = true` |
+
+```toml
+[transceiver]
+overrideWithDataMode = true
+```
+
+With this option, QSP still shows LSB, USB, AM and FM, but the agent puts the radio in the matching data mode (LSB-D, USB-D, AM-D, FM-D) when a transmission starts. CW and RTTY do not change. The radio stays in the data mode afterwards: **to use its own microphone, leave the data mode on the radio**. If the radio does not accept the data mode, QSP refuses to transmit. The option is off by default; restart the agent after changing it.
+
+The radio has separate filters for its data modes, so the reception may sound narrower or wider after the first transmission. Set the filter once on the radio, in LSB-D and USB-D for example: QSP does not replace it when it changes the mode.
+
+After pressing the DATA key on the radio, wait 5 seconds before transmitting from QSP: until the agent notices the change, the radio could transmit the sound of its own microphone.
+
+In both cases, adjust **USB MOD Level** so the voice is neither weak nor distorted. Start low, and check on a dummy load.
 
 The microphone gain of QSP (the **MIC** badge) comes before this and acts in the browser. `USB MOD Level` is the radio's own setting.
 
