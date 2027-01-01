@@ -48,6 +48,25 @@ serial_speed = "115200"
 - `model` is the Hamlib model number of your radio (`rigctl --list` shows them, after `sudo apt install libhamlib-utils`; or see the [list of supported radios](https://github.com/Hamlib/Hamlib/wiki/Supported-Radios)). The value `1` is Hamlib's dummy radio, which is handy to test the connection without a real rig.
 - `rig_pathname` is the serial device of your CAT cable and `serial_speed` its speed. These entries are passed straight to Hamlib, so use the parameters Hamlib documents for your radio and connection type.
 
+## Functions offered
+
+You can choose not to offer some functions of your radio in QSP. This section is optional:
+
+```toml
+[transceiver.functions]
+enableCompressor = false
+enableSquelch = true
+```
+
+- `enableCompressor` is the speech compressor (the **CMP** badge).
+- `enableSquelch` is the squelch (the **SQL** badge).
+
+Both are `true` by default. With `false`, the badge is not shown and the agent refuses commands for that function. `true` does not add a function that your radio does not have.
+
+Any other value, or an unknown key in this section, stops the agent at startup with an error that names it. Restart the agent after changing this section.
+
+> **The radio keeps its setting.** Disabling a function does not switch it off on the radio. A squelch closed on the radio stays closed, and nobody can open it from QSP. A compressor that is on stays on. Check these settings on the radio.
+
 ## Audio
 
 ```toml
