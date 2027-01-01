@@ -46,7 +46,7 @@ The amber badges next to TX are shown only to people who may transmit. Short pre
 
 Some radios, Kenwood ones for instance, do not tell when their tuner has finished. The tuning then lasts until you stop it, or 20 seconds at most, and the tuner is switched off at the end: on these radios, prefer the tuner button of the radio itself.
 
-PWR, CMP and TUN act on the radio itself, so everybody sees the change. A badge is shown only if the radio offers the function.
+PWR, CMP and TUN act on the radio itself, so everybody sees the change. A badge is shown only if the radio offers the function, and the station has not [disabled it](configure-agent.md#functions-offered).
 
 ### What stops a transmission
 
